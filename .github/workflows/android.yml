@@ -27,8 +27,29 @@ jobs:
           file=app/build/outputs/apk/release/app-release-unsigned.apk
           "$ANDROID_HOME/build-tools/35.0.0/zipalign" -c 4 "$file"
           stat -c '%s bytes (unsigned)' "$file" >> "$GITHUB_STEP_SUMMARY"
-          echo "::notice::$(stat -c '%s bytes unsigned' "$file")"
           sha256sum "$file" >> "$GITHUB_STEP_SUMMARY"
+      - name: Check signing with a disposable CI key
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          temp=$(mktemp -d)
+          trap 'rm -rf "$temp"' EXIT
+          export STORE_PASSWORD KEY_PASSWORD KEY_ALIAS=ci KEYSTORE_B64 CERT_SHA256
+          STORE_PASSWORD=$(openssl rand -hex 20)
+          KEY_PASSWORD=$STORE_PASSWORD
+          keytool -genkeypair -alias ci -keystore "$temp/key.p12" -storetype PKCS12 -storepass:env STORE_PASSWORD -keyalg RSA -keysize 2048 -dname CN=DisposableCI -validity 1
+          KEYSTORE_B64=$(base64 -w0 "$temp/key.p12")
+          CERT_SHA256=$(keytool -exportcert -keystore "$temp/key.p12" -storepass:env STORE_PASSWORD -alias ci | sha256sum | cut -d' ' -f1)
+          mkdir -p "$temp/app/build/outputs/apk/release"
+          cp "$file" "$temp/app/build/outputs/apk/release/"
+          script="$PWD/scripts/sign-release.sh"
+          cd "$temp"
+          "$script"
+          (cd dist && sha256sum -c *.sha256)
+          echo "::notice::$(stat -c '%s bytes unsigned' "$file")"
+        env:
+          file: ${{ github.workspace }}/app/build/outputs/apk/release/app-release-unsigned.apk
       - uses: actions/upload-artifact@v7.0.2
         if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
         with:
