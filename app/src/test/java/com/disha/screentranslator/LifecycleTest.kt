@@ -32,6 +32,24 @@ class LifecycleTest {
         assertEquals(0, ScreenActivity.visible)
     }
 
+    @Test @Config(qualifiers = "en-rUS")
+    fun refreshesPrivacyNoticeAfterSettingsChange() {
+        val controller = Robolectric.buildActivity(TextActivity::class.java).setup()
+        val activity = controller.get()
+        fun shows(text: String): Boolean {
+            val matches = arrayListOf<View>()
+            activity.body.findViewsWithText(matches, text, View.FIND_VIEWS_WITH_TEXT)
+            return matches.isNotEmpty()
+        }
+        assertTrue(shows("On device"))
+        controller.pause()
+        activity.save("engine", 2)
+        controller.resume()
+        assertTrue(shows("Text will be sent to Google"))
+        assertFalse(shows("On device"))
+        controller.pause().stop().destroy()
+    }
+
     @Test fun selectedTextWithoutService() {
         val intent = Intent(Intent.ACTION_PROCESS_TEXT).putExtra(Intent.EXTRA_PROCESS_TEXT, "مرحبا")
         val controller = Robolectric.buildActivity(TextActivity::class.java, intent).setup()

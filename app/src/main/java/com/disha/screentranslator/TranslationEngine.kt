@@ -36,12 +36,12 @@ object TranslationEngine {
     fun cancel() { running?.cancel() }
     class Busy : Exception()
 
-    suspend fun translate(c: Context, inputs: List<Segment>, notice: (Exception) -> Unit): List<ResultText> =
+    suspend fun translate(c: Context, inputs: List<Segment>, useGemini: Boolean = c.smart, notice: (Exception) -> Unit): List<ResultText> =
         withContext(Dispatchers.IO) {
             val to = c.target
             val from = c.source
             val model = c.model
-            val output = route(inputs, from, to, model, c.smart,
+            val output = route(inputs, from, to, model, useGemini,
                 request = { GeminiTranslator.request(c, it, from, to, model) },
                 local = { strings, results -> offline(strings, from, to, results) },
                 notice = { e -> withContext(Dispatchers.Main) { notice(e) } })
