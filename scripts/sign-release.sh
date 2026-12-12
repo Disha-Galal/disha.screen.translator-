@@ -5,6 +5,8 @@ umask 077
 : "${ANDROID_HOME:?}" "${KEYSTORE_B64:?}" "${STORE_PASSWORD:?}" "${KEY_ALIAS:?}" "${KEY_PASSWORD:?}" "${CERT_SHA256:?}"
 tools="$ANDROID_HOME/build-tools/35.0.0"
 input=app/build/outputs/apk/release/app-release-unsigned.apk
+package=$("$tools/aapt" dump badging "$input" | sed -n '1p')
+[[ "$package" == "package: name='com.disha.screentranslator' versionCode='1' versionName='1.0' "* ]]
 name=Disha-Screen-Translator-1.0-arm64.apk
 tmp=$(mktemp -d "${RUNNER_TEMP:-/tmp}/disha.XXXXXXXX")
 trap 'rm -rf "$tmp"' EXIT
