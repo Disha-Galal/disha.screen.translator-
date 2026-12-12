@@ -21,10 +21,13 @@ jobs:
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
       - uses: gradle/actions/setup-gradle@v6.5.0
       - name: Verify and assemble
-        run: ./gradlew testReleaseUnitTest lintRelease assembleRelease --continue --stacktrace
+        run: |
+          set -o pipefail
+          ./gradlew testReleaseUnitTest lintRelease assembleRelease --continue --stacktrace 2>&1 | tee "$RUNNER_TEMP/gradle.log"
       - name: Annotate failed release tests
         if: failure()
         run: |
+          grep -E '^(e: file:|> Could not (resolve|find|download) org.robolectric:|Execution failed for task)' "$RUNNER_TEMP/gradle.log" | head -8 | sed 's/^/::error::/' || true
           python3 - <<'PYTEST'
           from pathlib import Path
           import xml.etree.ElementTree as ET

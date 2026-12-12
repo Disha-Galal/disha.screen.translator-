@@ -8,10 +8,10 @@ plugins {
 // Resolve separately so Gradle does not select just the newer version.
 val sdk33 = configurations.create("robolectricSdk33")
 val sdk35 = configurations.create("robolectricSdk35")
-val sdkDirectory = layout.buildDirectory.dir("robolectric-sdks")
+val robolectricJarDir = layout.buildDirectory.dir("robolectric-sdks")
 val prepareTestSdks by tasks.registering(Sync::class) {
     from(sdk33, sdk35)
-    into(sdkDirectory)
+    into(robolectricJarDir)
 }
 android {
     namespace = "com.disha.screentranslator"
@@ -32,7 +32,7 @@ android {
     testOptions.unitTests.isIncludeAndroidResources = true
     testOptions.unitTests.all {
         it.dependsOn(prepareTestSdks)
-        it.systemProperty("robolectric.dependency.dir", sdkDirectory.get().asFile.absolutePath)
+        it.systemProperty("robolectric.dependency.dir", robolectricJarDir.get().asFile.absolutePath)
     }
     packaging { jniLibs.useLegacyPackaging = true }
     lint { htmlReport = true; xmlReport = true }
