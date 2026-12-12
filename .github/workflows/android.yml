@@ -20,10 +20,29 @@ jobs:
         run: |
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
       - uses: gradle/actions/setup-gradle@v6.5.0
+      - name: Prepare verified Robolectric 4.14.1 SDKs
+        run: |
+          set -euo pipefail
+          jars="$RUNNER_TEMP/robolectric"
+          mkdir -p "$jars"
+          cd "$jars"
+          fetch_sdk() {
+            local file="android-all-instrumented-$1.jar"
+            for base in https://repo.maven.apache.org/maven2 https://maven-central.storage-download.googleapis.com/maven2; do
+              if curl -fsSL --retry 2 --retry-max-time 20 --max-time 120 "$base/org/robolectric/android-all-instrumented/$1/$file" -o "$file"; then
+                echo "$2  $file" | sha256sum -c -
+                return
+              fi
+            done
+            echo "::error::Could not download $file"
+            exit 1
+          }
+          fetch_sdk 13-robolectric-9030017-i7 1c3fd182c03d47626686ca3b39c4ec5bdb0898b1056f4eb8f96f32c6209a5c04
+          fetch_sdk 15-robolectric-12650502-i7 33c2d7cc4186d4605269d5d411fa1818972c5b30a9f70bfbbd3d430b076af52f
       - name: Verify and assemble
         run: |
           set -o pipefail
-          ./gradlew testReleaseUnitTest lintRelease assembleRelease --continue --stacktrace 2>&1 | tee "$RUNNER_TEMP/gradle.log"
+          ./gradlew -ProbolectricSdkJars="$RUNNER_TEMP/robolectric" testReleaseUnitTest lintRelease assembleRelease --continue --stacktrace 2>&1 | tee "$RUNNER_TEMP/gradle.log"
       - name: Annotate failed release tests
         if: failure()
         run: |
