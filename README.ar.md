@@ -58,4 +58,4 @@ sdkmanager "platforms;android-35" "build-tools;35.0.0"
 | OkHttp | 4.12.0 |
 | JUnit / JSON للاختبار / Robolectric | 4.13.2 / 20240303 / 4.14.1 |
 
-© 2026 Moustafa Mohamed Galal · Disha Labs. [مسودة الترخيص](LICENSE) لم تُعتمد بعد.
+© 2026 Moustafa Mohamed Galal · Disha Labs. يسمح [الترخيص](LICENSE) بالاستخدام الشخصي غير التجاري. الاستغلال التجاري يتطلب إذنًا كتابيًا.

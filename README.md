@@ -12,7 +12,7 @@ Read a page in another language without leaving it. Tap the floating bubble to t
 
 ## Availability
 
-The signed public APK is pending owner approval and permanent signing. After publication, download the APK and matching checksum from Releases. Verify them before installing. Switching from a Debug build can require uninstalling it and losing local settings and packs.
+Version 1.0 is available as source code. The APK awaits permanent signing and device validation. After publication, download the APK and matching checksum from Releases. Verify them before installing. Switching from a Debug build can require uninstalling it and losing local settings and packs.
 
 | Build | Details |
 |---|---|
@@ -54,4 +54,4 @@ In Gemini API settings enter your key, confirm the model (default `gemini-3.1-fl
 
 With JDK 17, Android SDK 35 and Build Tools 35.0.0, run `./gradlew clean testReleaseUnitTest lintRelease assembleRelease`. The output `app/build/outputs/apk/release/app-release-unsigned.apk` requires signing. See [release procedure](SECURITY.md) and [third-party notices](THIRD_PARTY_NOTICES.md).
 
-© 2026 [Moustafa Mohamed Galal](AUTHORS.md), Founder & Developer · Disha Labs. All rights reserved. The [source-available proposal](LICENSE) is an unapproved draft.
+© 2026 [Moustafa Mohamed Galal](AUTHORS.md), Founder & Developer · Disha Labs. All rights reserved. The [Source Available License](LICENSE) permits personal, noncommercial use. Commercial exploitation requires written permission.

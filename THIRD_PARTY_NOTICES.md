@@ -1,6 +1,6 @@
 # Third-party notices
 
-The proposed Disha license applies only to original work. Upstream copyrights, terms, bundled notices and attribution requirements remain in force.
+The Disha license applies only to original work. Upstream copyrights, terms, bundled notices and attribution requirements remain in force.
 
 | Component | Version | Upstream |
 |---|---|---|
