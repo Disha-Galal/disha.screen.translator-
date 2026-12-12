@@ -1,3 +1,4 @@
+// Copyright © 2026 Moustafa Mohamed Galal · Disha Labs
 // This project By Gogo & Disha ®
 package com.disha.screentranslator
 
@@ -100,7 +101,10 @@ class SettingsActivity : ScreenActivity() {
             key.isSaveEnabled = false
             key.isEnabled = false
             runUi {
-                try { key.setText(withContext(Dispatchers.IO) { SecureKeyStore.read(applicationContext) }) }
+                try {
+                    val saved = withContext(Dispatchers.IO) { SecureKeyStore.read(applicationContext) }
+                    key.setText(saved)
+                }
                 finally { key.isEnabled = true }
             }
             action(tr("Show / hide key", "إظهار / إخفاء المفتاح")) {
@@ -122,7 +126,9 @@ class SettingsActivity : ScreenActivity() {
                     return false
                 }
                 val secret = key.text.toString().trim()
-                withContext(Dispatchers.IO) { SecureKeyStore.write(applicationContext, secret) }
+                key.isEnabled = false
+                try { withContext(Dispatchers.IO) { SecureKeyStore.write(applicationContext, secret) } }
+                finally { key.isEnabled = true }
                 save("model", m)
                 save("limit", n)
                 status.text = tr("Saved", "تم الحفظ")
@@ -143,6 +149,7 @@ class SettingsActivity : ScreenActivity() {
                 }
             }
             action(tr("Remove saved key", "حذف المفتاح المحفوظ")) {
+                if (!key.isEnabled) return@action
                 key.setText("")
                 prefs.edit().remove("secret").apply()
                 status.text = tr("Removed", "تم الحذف")

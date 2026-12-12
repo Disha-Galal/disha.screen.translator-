@@ -1,55 +1,57 @@
-# Disha Screen Translator 1.0
+# Disha Screen Translator
 
-مترجم شاشة للاستخدام الشخصي على Android 10 فأحدث بمعمارية ARM64، موجّه إلى Oppo A94 CPH2203 بنظام Android 13. معرّف الحزمة `com.disha.screentranslator`. واجهة عربية أو إنجليزية حسب لغة النظام، ووضع داكن افتراضي. لا يحتاج إلى Root أو Android Studio أو خادم خاص.
+**Disha Labs · Real tools. Zero distractions.** · [العربية](README.ar.md)
 
-## التثبيت والبدء
+![Android 10+](https://img.shields.io/badge/Android-10%2B-16875F) ![ARM64](https://img.shields.io/badge/ABI-arm64--v8a-23547A) ![Release candidate](https://img.shields.io/badge/1.0-release_candidate-825C19)
 
-1. نزّل ملف APK من مخرجات البناء، أو افتح تبويب Actions ثم أحدث تشغيل ناجح لـ Disha Android ونزّل Disha-v1.0-arm64-debug وفك الضغط. اسم الملف الداخلي `app-debug.apk`.
-2. افتحه من مدير الملفات واسمح لهذا المصدر بالتثبيت عند طلب Android. يمكنك إلغاء إذن التثبيت بعد ذلك. هذه نسخة Debug موقعة للاستخدام الشخصي. قد تختلف مفاتيح التوقيع بين البيئات، وعند تعارض التوقيع يتطلب التثبيت إزالة النسخة السابقة وفقد إعداداتها وحزمها.
-3. افتح «حزم اللغات» مع وجود إنترنت ونزّل العربية وأي لغات مصدر تحتاجها. الإنجليزية مدمجة. انتظر ظهور «متاحة» ثم جرّب ترجمة نص ملصق. يمكنك حذف كل حزمة منزّلة من الشاشة نفسها.
-4. اختر «تلقائي» مع تعطيل السياق المتقدّم أو «سريع» للعمل المحلي. العربية هي الهدف الافتراضي. عند صعوبة اكتشاف لغة كلمة قصيرة حدّد المصدر يدويًا.
-5. اضغط «تشغيل الخدمة»، واسمح بالظهور فوق التطبيقات ثم بالإشعارات ووافق على مشاركة الشاشة. في بعض إصدارات ColorOS يظهر إذن النوافذ العائمة ضمن الوصول الخاص للتطبيقات. استخدم «فحص الأذونات» للمراجعة. إذا أوقف النظام الخدمة ابدأ جلسة جديدة يدويًا.
-6. افتح المحتوى المطلوب واضغط الفقاعة. اختر «منطقة» واسحب مستطيلًا عند الحاجة. لمسة بلا سحب تلغي التحديد. انقر الترجمة الموضعية لإغلاقها. عند تزاحم النصوص تظهر لوحة قابلة للسحب من عنوانها مع التمرير والنسخ والمشاركة والإغلاق.
-7. اسحب الفقاعة واتركها لتلتصق بالحافة. الضغط المطوّل يفتح الأدوات والتصغير والإخفاء. استعدها من الإشعار أو الشاشة الرئيسية. عدّل الحجم والعتامة واللون وإظهار الأصل من إعدادات المظهر.
-8. في التطبيقات الداعمة حدّد نصًا واختر «ترجمة باستخدام ديشا» ثم اضغط «ترجم». يمكن لصق النص من الشاشة الرئيسية أو قائمة الفقاعة. لا يقرأ التطبيق الحافظة تلقائيًا. هذا المسار يعمل دون بدء خدمة الالتقاط.
-9. استخدم زر الإيقاف في الإشعار أو الإيقاف الطارئ. لإلغاء جلسة مشاركة الشاشة يمكنك أيضًا استخدام مؤشر Android.
+Read a page in another language without leaving it. Tap the floating bubble to translate the whole screen, or draw a box around a single paragraph. Results appear over the original text where they fit. Crowded pages open in a movable, scrollable panel.
 
-## Gemini الاختياري والتكلفة
+**Zero ads · No mandatory subscription · Offline translation · Optional Gemini**
 
-- يعمل التطبيق محليًا دون مفتاح. الوضع الذكي وخيار السياق المتقدّم في الوضع التلقائي يرسلان النصوص ومعرّفات المقاطع واللغتين وتعليمات الترجمة إلى Google. لا ترسل محتوى حساسًا. قد تُستخدم بيانات الفئة المجانية لتحسين منتجات Google.
-- سجّل الدخول في [Google AI Studio](https://aistudio.google.com/apikey)، واختر إنشاء مفتاح لمشروع منفصل **غير مرتبط بأي حساب فوترة**. تحقّق من حالة Free Tier في لوحة المشروع. لا تفعّل الدفع. إذا لم تتوفر الفئة المجانية لبلدك أو حسابك استخدم الترجمة المحلية. لا يملك التطبيق وسيلة للتحقق من فوترة مشروع المفتاح.
-- أدخل المفتاح يدويًا في إعدادات Gemini API وحدّد سقفًا يوميًا اختياريًا. الصفر يعطّل السقف المحلي. «حفظ واختبار» يترجم كلمة Hello في طلب فعلي واحد. العداد يحسب محاولات الإرسال، ومنها الاختبارات والطلبات الفاشلة. اليوم بتوقيت الهاتف والجلسة بعمر عملية التطبيق.
-- الموديل الافتراضي `gemini-3.1-flash-lite` موثّق ضمن [النماذج المستقرة](https://ai.google.dev/gemini-api/docs/models/gemini-3.1-flash-lite) مع [فئة مجانية](https://ai.google.dev/gemini-api/docs/pricing). راجع التوفر والأسعار قبل تغييره. الحصص قابلة للتغير. لا يشتري التطبيق رصيدًا ولا يفعّل فوترة.
-- عند الخطأ أو نفاد الحصة أو الرد الناقص، يحتفظ التطبيق بالمقاطع الصحيحة المكتملة ويجرّب الباقي محليًا. يحترم Retry-After ولا يعيد المحاولة الشبكية تلقائيًا. قد يلزم تنزيل حزمة أو اختيار لغة المصدر.
-- يُحفظ المفتاح مشفّرًا باستخدام AES-GCM ومفتاح Android Keystore. يستطيع التطبيق فكّه أثناء الاستخدام، لذا لا يوفر هذا حماية مطلقة على جهاز مخترق. يمكنك حذفه محليًا وإلغاؤه من AI Studio.
+[GitHub Releases](https://github.com/Disha-Galal/disha-screen-transli/releases) · [Privacy](PRIVACY.md) · [Security](SECURITY.md) · [Test report](TESTING.md)
 
-## حدود الالتقاط والخصوصية
+## Availability
 
-- تُنشأ جلسة MediaProjection بموافقة جديدة في كل تشغيل. قد يبقى مؤشر المشاركة ظاهرًا طوال الجلسة. تُربط الصورة بالسطح عند الطلب فقط ويُفصل السطح بعد وصول الإطار. لا تسجيل فيديو أو صوت، ولا حفظ للقطات أو سجل دائم للترجمات. تغيير الاتجاه أثناء العمل يلغي الطلب، فأعد الضغط بعد الدوران. اختر الشاشة كاملة عند ظهور اختيار نوع المشاركة.
-- النموذج المرفق مخصص للخط اللاتيني، بما فيه الإنجليزية والفرنسية والإسبانية والبرتغالية والألمانية والإيطالية. يمكن ترجمة العربية المحددة والملصقة واستخدامها هدفًا. لا يدعم OCR العربي. قد تظهر المناطق المحمية سوداء أو بلا نص. لا توجد آلية لتجاوز FLAG_SECURE.
-- تُرتّب الكتل من الأعلى للأسفل ثم اليسار لليمين. قد يختلف ترتيب الأعمدة المعقدة. عند ظهور الترجمة فوق الشاشة تستهلك أول لمسة لإغلاقها. عند الخمول تشغل الفقاعة مساحتها فقط. عرض اللوحة يُظهر النصين.
-- يحتفظ التطبيق بكاش ذاكرة لآخر 128 مقطعًا، وإعدادات وعدّادات رقمية محلية. يمسح الإيقاف الكاش. لا إعلانات ولا تحليلات مضافة، وأزيل تسجيل ناقل تقارير CCT من البيان المدمج. تستخدم مكتبات Google خدماتها لتنزيل الحزم وقد تنفّذ أعمالًا داخلية مستقلة عن خدمة الترجمة. يمكن أن يستمر تنزيل بدأته بنفسك عبر مدير تنزيلات النظام بعد إيقاف جلسة الشاشة.
-- الأذونات تشمل الإنترنت للتحميل وGemini، وفحص حالة الشبكة للمكتبات، والنوافذ العائمة وخدمة المقدمة ومشاركة الشاشة والإشعارات. لا يوجد إذن للكاميرا أو الصوت أو الملفات أو الوصول الميسّر.
+The signed public APK is pending owner approval and permanent signing. After publication, download the APK and matching checksum from Releases. Verify them before installing. Switching from a Debug build can require uninstalling it and losing local settings and packs.
 
-## البناء
-
-على Linux مع JDK 17 وAndroid SDK واضبط ANDROID_HOME على مساره. تتطلب أول عملية بناء اتصالًا لتنزيل الاعتماديات.
-
-```sh
-sdkmanager "platforms;android-35" "build-tools;35.0.0"
-./gradlew clean testDebugUnitTest lintDebug assembleDebug --continue
-```
-
-مسار الملف `app/build/outputs/apk/debug/app-debug.apk`. يرفع سير العمل في `.github/workflows/android.yml` الملف والتقارير لمدة 30 يومًا عند الدفع أو التشغيل اليدوي. لا يتطلب مفتاح Gemini. راجع [تقرير التحقق واختبار الهاتف](TESTING.md).
-
-| المكوّن | الإصدار |
+| Build | Details |
 |---|---|
-| Android min / compile / target | 29 / 35 / 35 |
-| Gradle Wrapper / Android Gradle Plugin | 8.11.1 / 8.9.2 |
-| Kotlin / Java | 2.1.20 / 17 |
-| ML Kit Text Recognition Latin | 16.0.1 |
-| ML Kit Language ID | 17.0.6 |
-| ML Kit Translate | 17.0.3 |
-| Coroutines Android وPlay Services | 1.9.0 |
-| OkHttp | 4.12.0 |
-| JUnit / JSON للاختبار / Robolectric | 4.13.2 / 20240303 / 4.14.1 |
+| Android | Android 10+ (API 29), ARM64 only. Target SDK 35 |
+| Primary target | Oppo A94 CPH2203, Android 13. Physical-device verification pending |
+| Local Release APK | 22,800,497 bytes (21.74 MiB), unsigned. Downloaded packs use additional storage |
+| Local validation | 16 logic tests and 4 Robolectric tests passed. Lint reported 0 errors and 17 warnings |
+| Interface | English and Arabic, RTL, dark theme |
+
+## First translation
+
+1. Open **Language packs** online and download the languages you need. English is bundled. Arabic is the default target. Remove unused packs from the same screen.
+2. Choose **Fast** or leave **Auto** at its default. After download, local translation requires no login or API key.
+3. Start the service. Allow display over apps, notifications and Android screen sharing. Select the entire display if prompted. Return to the source app.
+4. Tap the bubble for the selected mode. Hold for tools, drag to reposition, or hide and restore it from the notification. Stop sharing from Android, the notification or Emergency stop.
+
+| Mode | How it works |
+|---|---|
+| Full screen | Translate visible Latin-script blocks on demand |
+| Region | Draw a rectangle. Only its cropped image goes to local OCR |
+| Selected text | Select text and choose Translate with Disha in supporting apps, or paste manually. No capture session needed |
+
+**OCR and translation differ.** The bundled Latin recognizer reads English, French, Spanish, Portuguese, German, Italian and other supported Latin scripts. It does not read Arabic script. Translate Arabic as selected or pasted text or choose it as a target. Offline choices follow [ML Kit’s translation language list](https://developers.google.com/ml-kit/language/translation/translation-language-support). Set the source manually for short or ambiguous text.
+
+## Optional Gemini
+
+Smart mode and Auto with advanced context send text to Google, including any sensitive content in the selection. Screenshots stay on device. Use your own [AI Studio key](https://aistudio.google.com/apikey) from a project **without billing**. Check [free-tier availability](https://ai.google.dev/gemini-api/docs/pricing) for your region and model. Disha does not enable billing or verify the project’s billing status.
+
+In Gemini API settings enter your key, confirm the model (default `gemini-3.1-flash-lite`) and optionally set a daily ceiling. Save & test uses one request. Missing keys, network errors or incomplete replies trigger local fallback when packs are available. Google may use free-tier inputs to improve products.
+
+## Permissions and limits
+
+- Overlay permission displays the bubble and results. The foreground service and MediaProjection provide an authorized sharing session. Notifications expose Show and Stop controls.
+- Internet and network state support language packs and optional online translation. No camera, microphone, storage or accessibility access is requested.
+- Android may show a sharing indicator while idle. The capture surface is detached between requests. OCR runs on demand. No battery or speed benchmarks are claimed.
+- Protected content can appear blank. Rotation cancels a pending capture. Retry after rotating. Complex columns can read out of order.
+
+## Build and ownership
+
+With JDK 17, Android SDK 35 and Build Tools 35.0.0, run `./gradlew clean testReleaseUnitTest lintRelease assembleRelease`. The output `app/build/outputs/apk/release/app-release-unsigned.apk` requires signing. See [release procedure](SECURITY.md) and [third-party notices](THIRD_PARTY_NOTICES.md).
+
+© 2026 [Moustafa Mohamed Galal](AUTHORS.md), Founder & Developer · Disha Labs. All rights reserved. The [source-available proposal](LICENSE) is an unapproved draft.

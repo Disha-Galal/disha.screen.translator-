@@ -1,3 +1,4 @@
+// Copyright © 2026 Moustafa Mohamed Galal · Disha Labs
 // This project By Gogo & Disha ®
 package com.disha.screentranslator
 
