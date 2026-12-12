@@ -22,7 +22,9 @@ android {
     }
     testOptions.unitTests.isIncludeAndroidResources = true
     testOptions.unitTests.all {
-        it.systemProperty("robolectric.dependency.repo.url", "https://repo.maven.apache.org/maven2")
+        val sdkJars = providers.gradleProperty("robolectricSdkJars").orNull
+        if (sdkJars != null) it.systemProperty("robolectric.dependency.dir", sdkJars)
+        else it.systemProperty("robolectric.dependency.repo.url", "https://repo.maven.apache.org/maven2")
     }
     packaging { jniLibs.useLegacyPackaging = true }
     lint { htmlReport = true; xmlReport = true }
