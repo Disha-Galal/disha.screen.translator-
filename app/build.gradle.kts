@@ -4,6 +4,15 @@ plugins {
     id("com.android.application") version "8.9.2"
     id("org.jetbrains.kotlin.android") version "2.1.20"
 }
+// Robolectric 4.14.1 uses these instrumented SDKs for API 33 tests and API 35 resources.
+// Resolve separately so Gradle does not select just the newer version.
+val sdk33 = configurations.create("robolectricSdk33")
+val sdk35 = configurations.create("robolectricSdk35")
+val sdkDirectory = layout.buildDirectory.dir("robolectric-sdks")
+val prepareTestSdks by tasks.registering(Sync::class) {
+    from(sdk33, sdk35)
+    into(sdkDirectory)
+}
 android {
     namespace = "com.disha.screentranslator"
     compileSdk = 35
@@ -22,12 +31,15 @@ android {
     }
     testOptions.unitTests.isIncludeAndroidResources = true
     testOptions.unitTests.all {
-        it.systemProperty("robolectric.dependency.repo.url", "https://repo.maven.apache.org/maven2")
+        it.dependsOn(prepareTestSdks)
+        it.systemProperty("robolectric.dependency.dir", sdkDirectory.get().asFile.absolutePath)
     }
     packaging { jniLibs.useLegacyPackaging = true }
     lint { htmlReport = true; xmlReport = true }
 }
 dependencies {
+    add(sdk33.name, "org.robolectric:android-all-instrumented:13-robolectric-9030017-i7@jar")
+    add(sdk35.name, "org.robolectric:android-all-instrumented:15-robolectric-12650502-i7@jar")
     implementation("com.google.mlkit:text-recognition:16.0.1")
     implementation("com.google.mlkit:language-id:17.0.6")
     implementation("com.google.mlkit:translate:17.0.3")

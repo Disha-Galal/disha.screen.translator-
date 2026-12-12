@@ -32,7 +32,7 @@ jobs:
               for case in ET.parse(path).iter("testcase"):
                   for failure in case.iter("failure"):
                       frames = (failure.text or "").splitlines()
-                      causes = [line.split(": ", 1)[0] for line in frames if line.startswith("Caused by:")]
+                      causes = [line.removeprefix("Caused by: ").split(": ", 1)[0] for line in frames if line.startswith("Caused by:")]
                       trace = [line.strip() for line in frames if "org.robolectric." in line or "com.disha.screentranslator." in line]
                       print("::error::", case.get("name"), failure.get("type"), causes, trace[:4])
           PYTEST
