@@ -1,6 +1,6 @@
 # Disha Labs · launch copy
 
-For use after approval and publication. [Release page](https://github.com/Disha-Galal/disha-screen-transli/releases)
+For use after approval and publication. [Release page](https://github.com/Disha-Galal/disha.screen.translator-/releases)
 
 ## English
 
@@ -16,18 +16,18 @@ Reading a support article in another language? Tap the floating bubble and draw 
 
 ## Facebook
 
-بتتنقل بين المتصفح والمترجم كل شوية؟ مع Disha Screen Translator اسحب الفقاعة جنب المقال وحدد السطر اللي محتاجه. جرّب الترجمة المحلية بعد تنزيل الحزم، من غير حساب أو إعلانات أو اشتراك إجباري. أندرويد 10 وأحدث بمعمارية ARM64. [تحميل ودليل الاستخدام](https://github.com/Disha-Galal/disha-screen-transli/releases)
+بتتنقل بين المتصفح والمترجم كل شوية؟ مع Disha Screen Translator اسحب الفقاعة جنب المقال وحدد السطر اللي محتاجه. جرّب الترجمة المحلية بعد تنزيل الحزم، من غير حساب أو إعلانات أو اشتراك إجباري. أندرويد 10 وأحدث بمعمارية ARM64. [تحميل ودليل الاستخدام](https://github.com/Disha-Galal/disha.screen.translator-/releases)
 
 ## Reddit
 
 **I built a floating Android translator with offline packs and no ads**
 
-I’m Moustafa, the developer at Disha Labs. I wanted to translate a paragraph without switching apps or sitting through an ad. The bubble translates a screen or a rectangle. OCR reads Latin scripts. Selected or pasted Arabic works too. ML Kit handles local translation after pack downloads. Optional Gemini sends text to Google using your key. No subscription required. If you try it on Android 10+ ARM64, I’d welcome feedback on dense pages and RTL layouts. [Project](https://github.com/Disha-Galal/disha-screen-transli)
+I’m Moustafa, the developer at Disha Labs. I wanted to translate a paragraph without switching apps or sitting through an ad. The bubble translates a screen or a rectangle. OCR reads Latin scripts. Selected or pasted Arabic works too. ML Kit handles local translation after pack downloads. Optional Gemini sends text to Google using your key. No subscription required. If you try it on Android 10+ ARM64, I’d welcome feedback on dense pages and RTL layouts. [Project](https://github.com/Disha-Galal/disha.screen.translator-)
 
 ## Telegram
 
 **Disha Screen Translator · Android ARM64**
-فقاعة عائمة، ترجمة منطقة أو شاشة كاملة، وحزم أوفلاين. بدون إعلانات أو اشتراك إجباري. Gemini اختياري ويرسل النص إلى Google. [ملف التثبيت وبصمة التحقق](https://github.com/Disha-Galal/disha-screen-transli/releases)
+فقاعة عائمة، ترجمة منطقة أو شاشة كاملة، وحزم أوفلاين. بدون إعلانات أو اشتراك إجباري. Gemini اختياري ويرسل النص إلى Google. [ملف التثبيت وبصمة التحقق](https://github.com/Disha-Galal/disha.screen.translator-/releases)
 
 ## TikTok · 30 seconds
 

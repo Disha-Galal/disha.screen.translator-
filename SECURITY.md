@@ -1,6 +1,6 @@
 # Security · 1.0
 
-Please report security issues privately through [GitHub private reporting](https://github.com/Disha-Galal/disha-screen-transli/security/advisories/new) if enabled. Otherwise request a private channel from [Disha-Galal](https://github.com/Disha-Galal) without posting vulnerability details. Include affected version, Android version and a sanitized reproduction. Never include keys, private text, keystores or screenshots with personal data.
+Please report security issues privately through [GitHub private reporting](https://github.com/Disha-Galal/disha.screen.translator-/security/advisories/new) if enabled. Otherwise request a private channel from [Disha-Galal](https://github.com/Disha-Galal) without posting vulnerability details. Include affected version, Android version and a sanitized reproduction. Never include keys, private text, keystores or screenshots with personal data.
 
 Use official releases only. Compare the SHA-256 checksum and signing certificate against the owner’s independently published fingerprint. Revoke compromised Gemini keys in AI Studio. An unbilled project and local limits reduce risk. The app cannot verify a project’s billing status.
 

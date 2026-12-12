@@ -8,7 +8,7 @@ Read a page in another language without leaving it. Tap the floating bubble to t
 
 **Zero ads · No mandatory subscription · Offline translation · Optional Gemini**
 
-[GitHub Releases](https://github.com/Disha-Galal/disha-screen-transli/releases) · [Privacy](PRIVACY.md) · [Security](SECURITY.md) · [Test report](TESTING.md)
+[GitHub Releases](https://github.com/Disha-Galal/disha.screen.translator-/releases) · [Privacy](PRIVACY.md) · [Security](SECURITY.md) · [Test report](TESTING.md)
 
 ## Availability
 

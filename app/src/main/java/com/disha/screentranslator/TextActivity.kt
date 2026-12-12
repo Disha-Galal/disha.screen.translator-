@@ -5,8 +5,23 @@ package com.disha.screentranslator
 import android.content.Intent
 import android.os.Bundle
 import android.widget.EditText
+import android.widget.TextView
 
 class TextActivity : ScreenActivity() {
+    private lateinit var notice: TextView
+    private var displayedSmart = false
+
+    private fun refreshNotice() {
+        displayedSmart = smart
+        notice.text = if (displayedSmart) tr("Text will be sent to Google", "سيُرسل النص إلى Google")
+            else tr("On device", "على الجهاز")
+    }
+
+    override fun onResume() {
+        super.onResume()
+        refreshNotice()
+    }
+
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
         heading(getString(R.string.translate))
@@ -20,15 +35,20 @@ class TextActivity : ScreenActivity() {
                 setText(initial)
             }
             addView(input)
-            label(if (smart) tr("Text will be sent to Google", "سيُرسل النص إلى Google") else tr("On device", "على الجهاز"))
+            notice = label("")
             val output = label("", 20, mint)
             output.setTextIsSelectable(true)
             action(tr("Translate", "ترجم"), true) {
+                val sendToGoogle = smart
+                if (sendToGoogle != displayedSmart) {
+                    refreshNotice()
+                    return@action
+                }
                 val text = input.text.toString().trim()
                 if (text.isNotEmpty()) runUi {
                     TranslationEngine.exclusive {
                         output.text = ""
-                        val result = TranslationEngine.translate(applicationContext, listOf(Segment(text))) { toast(explain(it)) }
+                        val result = TranslationEngine.translate(applicationContext, listOf(Segment(text)), sendToGoogle) { toast(explain(it)) }
                         output.text = result.first().translated
                     }
                 }

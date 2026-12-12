@@ -5,6 +5,7 @@ package com.disha.screentranslator
 import android.content.Intent
 import android.os.Looper
 import android.view.View
+import android.view.ViewGroup
 import android.widget.TextView
 import kotlinx.coroutines.*
 import org.junit.Assert.*
@@ -30,6 +31,25 @@ class LifecycleTest {
         assertTrue(activity.body.childCount >= 4)
         controller.pause().stop().destroy()
         assertEquals(0, ScreenActivity.visible)
+    }
+
+    @Test
+    fun refreshesPrivacyNoticeAfterSettingsChange() {
+        val controller = Robolectric.buildActivity(TextActivity::class.java).setup()
+        val activity = controller.get()
+        fun shows(text: String, view: View = activity.body): Boolean = when (view) {
+            is TextView -> view.text.toString() == text
+            is ViewGroup -> (0 until view.childCount).any { shows(text, view.getChildAt(it)) }
+            else -> false
+        }
+        val local = activity.tr("On device", "على الجهاز")
+        assertTrue(shows(local))
+        controller.pause()
+        activity.save("engine", 2)
+        controller.resume()
+        assertTrue(shows(activity.tr("Text will be sent to Google", "سيُرسل النص إلى Google")))
+        assertFalse(shows(local))
+        controller.pause().stop().destroy()
     }
 
     @Test fun selectedTextWithoutService() {
