@@ -22,6 +22,17 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6.5.0
       - name: Verify and assemble
         run: ./gradlew testReleaseUnitTest lintRelease assembleRelease --continue --stacktrace
+      - name: Annotate failed release tests
+        if: failure()
+        run: |
+          python3 - <<'PYTEST'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          for path in Path("app/build/test-results").rglob("TEST-*.xml"):
+              for case in ET.parse(path).iter("testcase"):
+                  for failure in case.iter("failure"):
+                      print("::error::", case.get("name"), failure.get("type"), [line.strip() for line in (failure.text or "").splitlines() if "com.disha.screentranslator." in line][:3])
+          PYTEST
       - name: Measure unsigned release
         run: |
           file=app/build/outputs/apk/release/app-release-unsigned.apk
