@@ -27,6 +27,7 @@ jobs:
           file=app/build/outputs/apk/release/app-release-unsigned.apk
           "$ANDROID_HOME/build-tools/35.0.0/zipalign" -c 4 "$file"
           stat -c '%s bytes (unsigned)' "$file" >> "$GITHUB_STEP_SUMMARY"
+          echo "::notice::$(stat -c '%s bytes unsigned' "$file")"
           sha256sum "$file" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v7.0.2
         if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
@@ -71,11 +72,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view v1.0 --json isDraft > "$RUNNER_TEMP/state.json"; then
-            jq -e '.isDraft == true' "$RUNNER_TEMP/state.json"
-            gh release edit v1.0 --target "$GITHUB_SHA" --notes-file RELEASE_NOTES.md --draft
-            gh release upload v1.0 dist/*.apk dist/*.sha256
-          else
-            gh release create v1.0 dist/*.apk dist/*.sha256 --draft --target "$GITHUB_SHA" \
-              --title "Disha Screen Translator 1.0" --notes-file RELEASE_NOTES.md
+          set -euo pipefail
+          tag=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/v1.0" --jq '.[] | select(.ref == "refs/tags/v1.0") | .ref')
+          if [[ -n "$tag" ]]; then
+            echo "::error::v1.0 already exists. Review the existing tag before releasing."
+            exit 1
           fi
+          gh release create v1.0 dist/*.apk dist/*.sha256 --draft --target "$GITHUB_SHA" \
+            --title "Disha Screen Translator 1.0" --notes-file RELEASE_NOTES.md
