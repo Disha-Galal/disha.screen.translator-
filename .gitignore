@@ -9,3 +9,11 @@ local.properties
 *.keystore
 .env*
 captures/
+*.p12
+*.pfx
+*.pem
+*.key
+*.der
+key.properties
+keystore.properties
+dist/

@@ -1,7 +1,9 @@
+// Copyright © 2026 Moustafa Mohamed Galal · Disha Labs
 // This project By Gogo & Disha ®
 package com.disha.screentranslator
 
 import android.content.Context
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.suspendCancellableCoroutine
 import okhttp3.*
 import okhttp3.MediaType.Companion.toMediaType
@@ -40,6 +42,7 @@ object GeminiTranslator {
             .url("https://generativelanguage.googleapis.com/v1beta/models/$model:generateContent")
             .header("x-goog-api-key", token)
             .post(payload(strings, from, to).toRequestBody("application/json; charset=utf-8".toMediaType())).build()
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
         Usage.reserve(c)
         val body = suspendCancellableCoroutine<String> { continuation ->
             val call = http.newCall(request)

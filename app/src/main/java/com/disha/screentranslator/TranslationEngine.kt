@@ -1,3 +1,4 @@
+// Copyright © 2026 Moustafa Mohamed Galal · Disha Labs
 // This project By Gogo & Disha ®
 package com.disha.screentranslator
 
@@ -72,6 +73,7 @@ object TranslationEngine {
                     emptyList()
                 })
                 if (!smart) break
+                currentCoroutineContext().ensureActive()
                 batch.zip(translated).forEach { (s, answer) ->
                     results[s] = answer
                     cache[key(s)] = answer
@@ -94,6 +96,7 @@ object TranslationEngine {
             try {
                 suspend fun detect(text: String) = TranslateLanguage.fromLanguageTag(detector.identifyLanguage(text).await())
                 val main = detect(strings.joinToString("\n").take(1000))
+                currentCoroutineContext().ensureActive()
                 strings.groupBy { s ->
                     (if (s.length >= 20 || main == null) detect(s) else null) ?: main
                     ?: if (s.any(Char::isLetter)) throw UnknownLanguage() else to
@@ -118,6 +121,7 @@ object TranslationEngine {
                 for (s in texts) {
                     currentCoroutineContext().ensureActive()
                     val out = translator.translate(s).await()
+                    currentCoroutineContext().ensureActive()
                     results[s] = out
                     cache[CacheKey(s, lang, to, "local", "")] = out
                 }
